@@ -1,0 +1,15 @@
+Vòng đời của HttpServletRequest: Đối tượng request chỉ có phạm vi sống (scope) trong đúng một chu kỳ
+Request-Response. Khi phản hồi được gửi về trình duyệt, đối tượng này cùng với các thuộc tính (Attribute) bên trong nó sẽ bị hủy bỏ hoàn toàn.
+
+Tác động của lệnh redirect: Khi dùng return "redirect:/checkout", server gửi lệnh yêu
+cầu trình duyệt thực hiện một HTTP Request hoàn toàn mới tới URL /checkout.
+
+Sự đứt gãy dữ liệu: Vì là một Request mới, nó sẽ có một đối tượng HttpServletRequest mới,
+trống rỗng và không liên quan gì đến đối tượng request đã chứa giỏ hàng ở bước trước đó.
+
+Kết luận về nguyên nhân: Hiện tượng "mất trí nhớ" xảy ra do sự kết hợp của cả hai, nhưng
+lệnh redirect chính là tác nhân trực tiếp làm bộc lộ giới hạn của HttpServletRequest. HttpServletRequest
+không có khả năng duy trì dữ liệu xuyên suốt nhiều lần chuyển trang (Request) khác nhau.
+
+Lỗi logic trong code: Người viết đã nhầm lẫn giữa Attribute của Request (chỉ dùng trong nội
+bộ một lần gọi) và Session (dùng để lưu trữ trạng thái người dùng trong suốt phiên làm việc).
